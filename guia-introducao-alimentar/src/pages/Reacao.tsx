@@ -1,4 +1,5 @@
 import { sinaisReacaoAlergica } from '@/content/seguranca';
+import { dataLocalISO } from '@/lib/dataLocal';
 import { usePersistido } from '@/lib/storage';
 import { AlertTriangle, Camera, Check, Phone } from 'lucide-react';
 import { useState } from 'react';
@@ -44,7 +45,7 @@ export default function Reacao() {
     setRegistros(prev => [
       {
         id: crypto.randomUUID(),
-        data: agora.toISOString().slice(0, 10),
+        data: dataLocalISO(agora),
         hora: `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`,
         refeicao: 'Reação a alimento (registro guiado)',
         alimentos: alimento.trim() || 'não informado',
@@ -102,7 +103,7 @@ export default function Reacao() {
         <div className="space-y-5">
           <div className="rounded-2xl bg-danger p-6 text-white">
             <h1 className="mb-2 text-2xl font-extrabold">Ligue 192 agora</h1>
-            <p className="mb-4 text-ink-soft">
+            <p className="mb-4">
               Sinais de reação grave pedem atendimento imediato — não espere passar.
             </p>
             <a

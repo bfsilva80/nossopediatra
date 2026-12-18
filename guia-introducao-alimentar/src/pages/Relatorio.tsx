@@ -1,6 +1,7 @@
 import BannerBebe, { useNascimento } from '@/components/BannerBebe';
 import { alimentos } from '@/content/alimentos';
 import { alergenicos } from '@/content/seguranca';
+import { dataLocalISO } from '@/lib/dataLocal';
 import { calcularIdade, descreverIdade, faseParaMeses } from '@/lib/idade';
 import { lerStorage, usePersistido } from '@/lib/storage';
 import { Copy, Download, FileText, Share2 } from 'lucide-react';
@@ -130,7 +131,7 @@ export default function Relatorio() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `relatorio-consulta-${new Date().toISOString().slice(0, 10)}.txt`;
+    link.download = `relatorio-consulta-${dataLocalISO()}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };

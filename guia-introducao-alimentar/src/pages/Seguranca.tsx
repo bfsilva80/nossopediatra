@@ -13,6 +13,7 @@ import {
   socorroMenor1Ano,
   type PassoSocorro,
 } from '@/content/seguranca';
+import { dataLocalISO } from '@/lib/dataLocal';
 import { usePersistido } from '@/lib/storage';
 import { useTreino } from '@/pages/Treino';
 import { AlertTriangle, GraduationCap, Phone, ShieldAlert } from 'lucide-react';
@@ -79,7 +80,7 @@ export default function Seguranca() {
   const marcar = (id: string, status: StatusAlergenico) =>
     setRegistro(prev => ({
       ...prev,
-      [id]: { status, data: new Date().toISOString().slice(0, 10) },
+      [id]: { status, data: dataLocalISO() },
     }));
 
   const rolarPara = (id: string) =>

@@ -3,6 +3,7 @@ import DicaInstalar from '@/components/DicaInstalar';
 import { alergenicos } from '@/content/seguranca';
 import { alimentos } from '@/content/alimentos';
 import { fases } from '@/content/fases';
+import { dataLocalISO } from '@/lib/dataLocal';
 import { calcularIdade, descreverIdade, faseParaMeses, nascimentoMinimoISO } from '@/lib/idade';
 import { lerStorage, usePersistido } from '@/lib/storage';
 import { useTreino } from '@/pages/Treino';
@@ -35,7 +36,7 @@ function FormNascimento({ nascimento, setNascimento }: FormNascimentoProps) {
   // seletor: o picker nativo reabriria travado no ano errado, sem saída no celular.
   const [rascunho, setRascunho] = useState(calcularIdade(nascimento) ? nascimento : '');
   const [erro, setErro] = useState('');
-  const hojeISO = new Date().toISOString().slice(0, 10);
+  const hojeISO = dataLocalISO();
   const minISO = nascimentoMinimoISO();
 
   const salvar = (e: React.FormEvent) => {
@@ -248,7 +249,7 @@ export default function Inicio() {
   // Ferro: marcação leve, sem sequências nem cobrança — só o positivo.
   // ENANI-2019: quase metade dos bebês de 6–11 meses não consumiu
   // carne/ovo no dia anterior; o widget existe para puxar esse número.
-  const hojeISO = new Date().toISOString().slice(0, 10);
+  const hojeISO = dataLocalISO();
   const ferroHoje = ferroDias.includes(hojeISO);
   const ferroUltimos7 = ferroDias.filter(
     d => (Date.now() - new Date(`${d}T12:00:00`).getTime()) / 86_400_000 < 7
@@ -455,7 +456,7 @@ export default function Inicio() {
           <button
             aria-label="Dispensar lembrete de treino"
             onClick={() =>
-              setTreino(prev => ({ ...prev, dispensadoEm: new Date().toISOString().slice(0, 10) }))
+              setTreino(prev => ({ ...prev, dispensadoEm: dataLocalISO() }))
             }
             className="-m-1 p-1 text-ink-soft hover:text-ink"
           >

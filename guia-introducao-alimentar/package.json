@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite",
     "invariantes": "node --experimental-strip-types --no-warnings scripts/checar-invariantes.mjs",
-    "check": "node scripts/checar-conteudo.mjs && npm run invariantes && tsc --noEmit",
-    "check:release": "STRICT_CLINICAL=1 node scripts/checar-conteudo.mjs && npm run invariantes && tsc --noEmit",
-    "build": "node scripts/checar-conteudo.mjs && npm run invariantes && tsc --noEmit && vite build",
-    "build:release": "STRICT_CLINICAL=1 node scripts/checar-conteudo.mjs && npm run invariantes && tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/testar-data-local.mjs",
+    "check": "node scripts/checar-conteudo.mjs && npm run invariantes && npm test && tsc --noEmit",
+    "check:release": "STRICT_CLINICAL=1 node scripts/checar-conteudo.mjs && npm run invariantes && npm test && tsc --noEmit",
+    "build": "node scripts/checar-conteudo.mjs && npm run invariantes && npm test && tsc --noEmit && vite build",
+    "build:release": "STRICT_CLINICAL=1 node scripts/checar-conteudo.mjs && npm run invariantes && npm test && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
