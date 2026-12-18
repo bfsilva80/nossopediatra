@@ -1,4 +1,5 @@
 import BannerBebe from '@/components/BannerBebe';
+import { dataLocalISO } from '@/lib/dataLocal';
 import { usePersistido } from '@/lib/storage';
 import { AlertTriangle, Download, FileText, Plus, Share2, Trash2 } from 'lucide-react';
 import { Link } from 'wouter';
@@ -29,7 +30,7 @@ const sintomasComuns = [
 ];
 
 const formularioVazio = () => ({
-  data: new Date().toISOString().slice(0, 10),
+  data: dataLocalISO(),
   hora: `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`,
   refeicao: 'Almoço',
   alimentos: '',
@@ -103,7 +104,7 @@ export default function Diario() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `diario-alimentar-${new Date().toISOString().slice(0, 10)}.txt`;
+    link.download = `diario-alimentar-${dataLocalISO()}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -176,7 +177,7 @@ export default function Diario() {
                 id="d-data"
                 type="date"
                 required
-                max={new Date().toISOString().slice(0, 10)}
+                max={dataLocalISO()}
                 value={form.data}
                 onChange={e => setForm(prev => ({ ...prev, data: e.target.value }))}
                 className="w-full rounded-lg border-2 border-stone-200 px-3 py-2 focus:border-primary focus:outline-none"

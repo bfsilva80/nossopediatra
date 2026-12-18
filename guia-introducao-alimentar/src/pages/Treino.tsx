@@ -5,6 +5,7 @@ import {
   socorroMenor1Ano,
   type PassoSocorro,
 } from '@/content/seguranca';
+import { dataLocalISO } from '@/lib/dataLocal';
 import { usePersistido } from '@/lib/storage';
 import { ArrowLeft, ArrowRight, GraduationCap, X } from 'lucide-react';
 import { useState } from 'react';
@@ -95,7 +96,7 @@ export default function Treino() {
       setQuestao(i => i + 1);
       setRespondida(null);
     } else {
-      setTreino(prev => ({ ...prev, ultimoTreino: new Date().toISOString().slice(0, 10) }));
+      setTreino(prev => ({ ...prev, ultimoTreino: dataLocalISO() }));
       setEtapa('fim');
     }
   };

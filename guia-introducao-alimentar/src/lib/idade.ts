@@ -1,4 +1,5 @@
 import { fases, type Fase } from '@/content/fases';
+import { dataLocalISO } from '@/lib/dataLocal';
 
 export interface Idade {
   meses: number;
@@ -11,7 +12,7 @@ export const MAX_ANOS_NASCIMENTO = 10;
 export function nascimentoMinimoISO(hoje: Date = new Date()): string {
   const limite = new Date(hoje);
   limite.setFullYear(limite.getFullYear() - MAX_ANOS_NASCIMENTO);
-  return limite.toISOString().slice(0, 10);
+  return dataLocalISO(limite);
 }
 
 /**
